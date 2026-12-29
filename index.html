@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para a Ticy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FAF7F2',
+        'on-surface': '#2C2623',
+        'surface-container': '#F2ECE4',
+        'on-surface-variant': '#6E655F',
+        'primary': '#9E4F4B',
+        'on-primary': '#FAF7F2',
+        'primary-hover': '#87413E',
+        'outline': '#E3DAD0',
+        'outline-variant': '#D4C8BC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '350ms',
+        'quote-fade': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'quote-fade': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'quote-fade': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-container selection:text-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Navegação Minimalista -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#topo" class="font-headline text-title-lg text-on-surface tracking-tight hover:text-primary transition-colors duration-state-change ease-state-change">NOSSO ÁLBUM DIGITAL</a>
+        <nav aria-label="Navegação principal" class="flex items-center gap-gutter-lg md:gap-gutter-xl">
+          <a href="#historia" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            História
+          </a>
+          <a href="#memorias" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            Memórias
+          </a>
+          <a href="#carta" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            Carta
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+
+      <!-- 2. Capa (Hero) -->
+      <section class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-center">
+          <!-- Coluna Editorial -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm border border-outline bg-surface-container px-gutter-md py-1.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">1 mês de uma vida inteira pela frente</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Cada capítulo ao seu <em class="italic text-primary">lado</em> é o meu lugar favorito.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Um pequeno álbum digital para guardar os nossos instantes mais bonitos, as conversas sem pressa e tudo o que ainda vamos viver.
+            </p>
+
+            <div class="pt-gutter-sm">
+              <a href="#historia" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-3.5 text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span data-design-text-token="label-lg" class="text-label-lg">Explorar nossa história</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Fotografia Principal -->
+          <div class="lg:col-span-6">
+            <figure class="relative max-w-md mx-auto lg:ml-auto lg:mr-0">
+              <div class="overflow-hidden rounded-md border border-outline bg-surface-container">
+                <img src="images/image_1.png" alt="Retrato do casal junto à janela iluminada pela luz natural da tarde" class="w-full h-auto block">
+              </div>
+              
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Nossa História (Linha do Tempo) -->
+      <section id="historia" class="border-t border-outline py-section-sm md:py-section-lg">
+        <div class="max-w-5xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-primary uppercase">Linha do tempo</span>
+            <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Nossa <em class="italic">história</em> em pequenos capítulos
+            </h2>
+          </div>
+
+          <!-- Trilha vertical -->
+          <div class="relative">
+            <!-- Linha central no desktop / lateral esquerda no mobile -->
+            <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-outline -translate-x-1/2" aria-hidden="true"></div>
+            <div class="md:hidden absolute left-2 top-0 bottom-0 w-px bg-outline" aria-hidden="true"></div>
+
+            <div class="flex flex-col gap-16 md:gap-24">
+
+              <!-- Capítulo 1: Foto esquerda, Texto direita -->
+              <article class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-12 items-center pl-8 md:pl-0">
+                <span class="md:hidden absolute left-1 top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface" aria-hidden="true"></span>
+                <span class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface z-10" aria-hidden="true"></span>
+
+                <div class="md:col-span-5">
+                  <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container aspect-[4/3]">
+                    <img src="images/image_2.png" alt="Duas xícaras de café e um livro aberto sobre mesa de madeira" class="w-full h-full object-cover">
+                  </div>
+                </div>
+                <div class="hidden md:block md:col-span-2" aria-hidden="true"></div>
+                <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-md text-primary uppercase tabular-nums">23 de NOVEMBRO de 2026</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Nosso primeiro contato</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    O que era para ser uma conversa rápida após uma reposta de um story com uma música católica linda, virou uma série papos leves com assuntos diversos - tinhamos gostos em comum, e nosso amor por Deus era o maior deles</p>
+                </div>
+              </article>
+
+              <!-- Capítulo 2: Texto esquerda, Foto direita -->
+              <article class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-12 items-center pl-8 md:pl-0">
+                <span class="md:hidden absolute left-1 top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface" aria-hidden="true"></span>
+                <span class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface z-10" aria-hidden="true"></span>
+
+                <div class="md:col-span-5 md:order-1 order-2 flex flex-col gap-gutter-sm md:text-right md:items-end">
+                  <span class="font-label text-label-md text-primary uppercase tabular-nums">10 de DEZEMBRO de 2026</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Whatsapp ou Instagram?</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Nunca te contei, mas estava hiper-nervoso para pedir teu whatsapp depois de algumas poucas semanas de conversa haha</p>
+                </div>
+                <div class="hidden md:block md:col-span-2 md:order-2" aria-hidden="true"></div>
+                <div class="md:col-span-5 md:order-3 order-1">
+                  <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container aspect-[4/3]">
+                    <img src="images/image_3.png" alt="Celular sobre mesa de madeira e linho exibindo balões de mensagens e um ponto de interrogação" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </article>
+
+              <!-- Capítulo 3: Foto esquerda, Texto direita -->
+              <article class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-12 items-center pl-8 md:pl-0">
+                <span class="md:hidden absolute left-1 top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface" aria-hidden="true"></span>
+                <span class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface z-10" aria-hidden="true"></span>
+
+                <div class="md:col-span-5">
+                  <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container aspect-[4/3]">
+                    <img src="images/image_4.png" alt="Canto acolhedor de sala iluminada pela manhã com sofá de linho e planta" class="w-full h-full object-cover">
+                  </div>
+                </div>
+                <div class="hidden md:block md:col-span-2" aria-hidden="true"></div>
+                <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-md text-primary uppercase tabular-nums">ATUALMENTE</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Nossa rotina</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Entre dias corridos, dias leves, dias felizes e dias nem tanto, te ter nos meus dias é a parte mais linda deles: você é meu mundo, meu bem</p>
+                </div>
+              </article>
+
+              <!-- Capítulo 4: Texto esquerda, Foto direita -->
+              <article class="relative grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-12 items-center pl-8 md:pl-0">
+                <span class="md:hidden absolute left-1 top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface" aria-hidden="true"></span>
+                <span class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface z-10" aria-hidden="true"></span>
+
+                <div class="md:col-span-5 md:order-1 order-2 flex flex-col gap-gutter-sm md:text-right md:items-end">
+                  <span class="font-label text-label-md text-primary uppercase tabular-nums">E daqui para frente?</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Como todo bom filme, não se pode dar spoilers do que vêm</h3>
+                  
+                </div>
+                <div class="hidden md:block md:col-span-2 md:order-2" aria-hidden="true"></div>
+                <div class="md:col-span-5 md:order-3 order-1">
+                  <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container aspect-[4/3]">
+                    <img src="images/image_5.png" alt="Fogos de artifício dourados iluminando o céu de Ano Novo sobre uma praia tranquila à noite" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Galeria de Memórias -->
+      <section id="memorias" class="border-t border-outline py-section-sm md:py-section-lg">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+            <div class="flex flex-col gap-gutter-sm max-w-xl">
+              <span class="font-label text-label-md text-primary uppercase">Álbum editorial</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">Se tivéssemos nos conhecido em outras décadas?</h2>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs text-pretty">
+              Uma pequena brincadeira histórica da gente através dos tempos</p>
+          </div>
+
+          <!-- Grade Editorial 4 Colunas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-start">
+
+            <!-- Foto 1 -->
+            <figure data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-surface pb-gutter-sm">
+              <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container">
+                <img src="images/image_6.png" alt="Casal em clima de Natal" class="w-full h-auto block">
+              </div>
+              <figcaption class="pt-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  NATAL
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Foto 2 -->
+            <figure data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-surface pb-gutter-sm">
+              <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container">
+                <img src="images/image_7.png" alt="Casal caracterizado como dois egípcios" class="w-full h-auto block">
+              </div>
+              <figcaption class="pt-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DOIS EGÍPICIOS LINDOS</p>
+              </figcaption>
+            </figure>
+
+            <!-- Foto 3 -->
+            <figure data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-surface pb-gutter-sm">
+              <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container">
+                <img src="images/image_8.png" alt="Casal em almoço nos anos 60" class="w-full h-auto block">
+              </div>
+              <figcaption class="pt-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  UM ALMOÇO NOS ANOS 60
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Foto 4 -->
+            <figure data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-surface pb-gutter-sm">
+              <div class="overflow-hidden rounded-DEFAULT border border-outline bg-surface-container">
+                <img src="images/image_9.png" alt="Casal tomando café nos anos 80" class="w-full h-auto block">
+              </div>
+              <figcaption class="pt-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  E UM CAFÉ NOS ANOS 80
+                </p>
+              </figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Carta para a Ticy -->
+      <section id="carta" class="border-t border-outline py-section-sm md:py-section-lg">
+        <div class="max-w-3xl mx-auto px-gutter-lg md:px-page-margin">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded-md p-gutter-xl md:p-16">
+            <header class="mb-gutter-xl border-b border-outline pb-gutter-lg">
+              <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">Para ler com calma</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Uma carta <em class="italic">para você</em>
+              </h2>
+            </header>
+
+            <div class="space-y-gutter-lg max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                Ticy,
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Às vezes fico observando como a vida ficou mais nítida desde que você chegou. Não somente pelos pontos marcados no calendário acima, mas pela delicadeza com que você transforma qualquer dia comum em um dia bom de se lembrar.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Gosto do jeito que você repara nos detalhes que ninguém mais vê, da sua devoção e amor incondicional a Deus que me cativa, e principalmente, do seu carinho e de todas as lindas formas de demonstração que você tem comigo</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Se este pequeno espaço existe hoje, é só para você ter um lugar para voltar sempre que quiser lembrar do quanto é admirada, cuidada e escolhida — hoje e em todos os próximos capítulos.
+              </p>
+            </div>
+
+            <footer class="mt-gutter-xl pt-gutter-lg border-t border-outline">
+              <p class="font-headline italic text-title-lg text-on-surface">
+                Com todo o meu carinho, sempre seu.
+              </p><div>Igor</div><p></p>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Surpresa Interativa (Motivos) -->
+      
+
+    </main>
+
+    <!-- 7. Rodapé -->
+    <footer class="border-t border-outline py-12">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin text-center flex flex-col items-center gap-gutter-xs">
+        <p class="font-headline italic text-title-lg text-on-surface">
+          Feito com calma e carinho para a Ticy
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant uppercase tabular-nums">
+          2026
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var motivos = [
+        "O jeito como você faz o café da manhã parecer um momento de cinema, mesmo nos dias mais corridos.",
+        "A paz imediata que eu sinto quando você apoia a cabeça no meu ombro no fim do dia.",
+        "O entusiasmo nos seus olhos sempre que você descobre um livro novo ou uma música bonita.",
+        "A sua delicadeza em lembrar de detalhes pequenos que eu mesmo achei que tinha esquecido.",
+        "Como qualquer viagem longa fica curta quando a gente vai conversando sem olhar para o relógio.",
+        "A sinceridade do seu abraço, que sempre parece dizer que tudo vai ficar bem.",
+        "O seu humor leve nos momentos em que o plano dá errado e a gente acaba rindo junto.",
+        "A sorte imensa de poder construir uma vida inteira ao lado da minha pessoa favorita."
+      ];
+
+      var indiceAtual = 0;
+      var textoEl = document.getElementById("motivo-texto");
+      var contadorEl = document.getElementById("motivo-contador");
+      var botaoEl = document.getElementById("btn-proximo-motivo");
+
+      if (botaoEl && textoEl && contadorEl) {
+        botaoEl.addEventListener("click", function () {
+          textoEl.style.opacity = "0";
+          setTimeout(function () {
+            indiceAtual = (indiceAtual + 1) % motivos.length;
+            textoEl.textContent = motivos[indiceAtual];
+            contadorEl.textContent = "Motivo " + (indiceAtual + 1) + " de " + motivos.length;
+            textoEl.style.opacity = "1";
+          }, 220);
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
